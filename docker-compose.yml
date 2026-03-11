@@ -1,0 +1,35 @@
+version: "3.8"
+
+services:
+  app:
+    image: ${REGISTRY}/${REPOSITORY}/${IMAGE_NAME}:${APP_VERSION}
+    # container_name: ${CONTAINER_NAME}
+    restart: always
+    # labels:
+    #   - "traefik.enable=true"
+
+    #   # HTTP router
+    #   - "traefik.http.routers.${SERVICE_NAME}.entrypoints=web"
+    #   - "traefik.http.routers.${SERVICE_NAME}.rule=Host(`${DOMAIN}`)"
+    #   - "traefik.http.routers.${SERVICE_NAME}.middlewares=https-redirect"
+
+    #   # HTTPS router
+    #   - "traefik.http.routers.${SERVICE_NAME}-secure.entrypoints=websecure"
+    #   - "traefik.http.routers.${SERVICE_NAME}-secure.rule=Host(`${DOMAIN}`)"
+    #   - "traefik.http.routers.${SERVICE_NAME}-secure.service=${SERVICE_NAME}"
+    #   - "traefik.http.routers.${SERVICE_NAME}-secure.tls=true"
+
+    #   # Internal service port
+    #   - "traefik.http.services.${SERVICE_NAME}.loadbalancer.server.port=${APP_PORT}"
+
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:${APP_PORT}"]
+      interval: 10s
+      retries: 3
+
+    networks:
+      - backend
+
+networks:
+  backend:
+    external: true
